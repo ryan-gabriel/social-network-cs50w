@@ -1,0 +1,27 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<form action="{% url 'create' %}" method="post" class="form m-3">
+    {% csrf_token %}
+    <div class="form-group">
+        <textarea class="form-control" autofocus type="text" name="content" rows="3" placeholder="What's on your mind?..."></textarea>
+    </div>
+    {% if message %}
+        <div class="alert alert-danger" id="message">{{ message }}</div>
+    {% endif %}
+    <input class="btn btn-primary" type="submit">
+</form>
+
+<script>
+    setTimeout(() => {
+        const msg = document.getElementById("message");
+        if (msg) {
+            msg.style.transition = "opacity 0.5s ease";
+            msg.style.opacity = 0;
+            setTimeout(() => msg.remove(), 500);
+        }
+    }, 3000);
+</script>
+
+{% endblock %}
